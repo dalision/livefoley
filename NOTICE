@@ -1,0 +1,55 @@
+LiveFoley - third-party notices
+===============================
+
+Unless listed below, the code in this repository is original LiveFoley code,
+licensed under CC BY-NC 4.0 (see LICENSE). The files below are derived from
+third-party projects and remain under their upstream licenses (full texts in
+licenses/). Each file also carries the corresponding header.
+
+src/livefoley/model/backbone.py
+src/livefoley/model/local.py
+    Derived from VoxCPM (https://github.com/OpenBMB/VoxCPM).
+    Copyright 2025 OpenBMB. Apache License 2.0 (licenses/Apache-2.0.txt).
+    Modified by The LiveFoley Authors (QK-norm, per-layer text cross-attention,
+    per-row KV-cache positions, history-only local DiT, inference-only code).
+
+src/livefoley/vae/decoder.py
+    Derived from stable-audio-tools (https://github.com/Stability-AI/stable-audio-tools).
+    Copyright (c) 2023 Stability AI. MIT License (licenses/MIT-stable-audio-tools.txt).
+    The attention / rotary-embedding / feed-forward code in stable-audio-tools is
+    adapted from x-transformers (https://github.com/lucidrains/x-transformers),
+    Copyright (c) 2020 Phil Wang, MIT License (licenses/MIT-x-transformers.txt).
+    Modified by The LiveFoley Authors (fully causal decoder, decoder-only inference code).
+
+src/livefoley/synchformer/model.py
+    Derived from Synchformer (https://github.com/v-iashin/Synchformer),
+    Copyright (c) 2024 Vladimir Iashin, MIT License (licenses/MIT-Synchformer.txt),
+    which builds on MotionFormer (https://github.com/facebookresearch/Motionformer),
+    Copyright (c) Facebook, Inc. and its affiliates, and on timm, Copyright 2020 Ross
+    Wightman, Apache License 2.0. Note: the MotionFormer repository's LICENSE file is the
+    Apache License 2.0 (licenses/Apache-2.0.txt), while its README states that the
+    majority of the project is licensed under CC BY-NC 4.0; the derived code here is in
+    any case distributed for non-commercial use only, consistent with both readings.
+    Modified by The LiveFoley Authors (inference-only 16-frame divided-attention tower).
+
+src/livefoley/video.py (functions _read_from_stream / _read_video_frames)
+    Follow torchvision 0.24 torchvision.io.read_video (https://github.com/pytorch/vision).
+    Copyright (c) Soumith Chintala 2016. BSD 3-Clause License
+    (licenses/BSD-3-Clause-torchvision.txt).
+
+Model weights (distributed separately, see the model card)
+----------------------------------------------------------
+livefoley.safetensors bundles four networks:
+  model.        LiveFoley generator - CC BY-NC 4.0.
+  vae.          decoder of the 48 kHz causal audio VAE used by LiveFoley - CC BY-NC 4.0.
+  synchformer.  Synchformer visual tower fine-tuned on VGGSound - CC BY-NC 4.0
+                (Synchformer: https://github.com/v-iashin/Synchformer).
+  t5.           encoder of google/flan-t5-base, unmodified - Apache License 2.0
+                (https://huggingface.co/google/flan-t5-base).
+The tokenizer files in tokenizer/ are those of google/flan-t5-base (Apache License 2.0).
+
+Example media
+-------------
+assets/livefoley_demo.mp4 and the clips in examples/assets/ are taken from the
+LiveFoley project page (https://dalision.github.io/livefoley-page/) and are provided
+for non-commercial demonstration of this code only.

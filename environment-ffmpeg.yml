@@ -1,0 +1,10 @@
+# ffmpeg used by the LiveFoley video front-end (25 fps re-encode).
+#   conda env create -f environment-ffmpeg.yml
+# ffmpeg 4.3.2 is the version the evaluation features were extracted with: other
+# versions select different frames when converting non-25 fps video to 25 fps.
+name: livefoley-ffmpeg
+channels:
+  - conda-forge
+dependencies:
+  - ffmpeg=4.3.2
+  - x264=1!161.3030

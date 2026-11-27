@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+weights/
+outputs/
+*.egg-info
+.ipynb_checkpoints

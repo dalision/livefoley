@@ -1,0 +1,22 @@
+# LiveFoley inference. Tested with Python 3.13 on NVIDIA A800 80GB (CUDA 12.x driver).
+#
+# Triton is REQUIRED (real-time speed; checked at start-up, see scripts/check_env.py).
+# 1) PyTorch first, from the CUDA 12.8 index (these exact builds were tested; torch 2.11.0
+#    installs triton 3.6.0 and ships cuDNN 9.19; torchaudio is NOT needed):
+#      pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+# 2) Everything else:
+#      pip install -r requirements.txt
+# 3) ffmpeg 4.3.2 from conda-forge, in its own env (the video front-end; see README):
+#      conda env create -f environment-ffmpeg.yml     (or: export LIVEFOLEY_FFMPEG=/path/to/ffmpeg-4.3.2)
+triton==3.6.0
+numpy==2.5.3
+einops==0.8.2
+safetensors==0.7.0
+transformers==5.2.0
+tokenizers==0.22.1
+sentencepiece==0.2.1
+huggingface_hub==1.5.0
+typer==0.27.2
+click==8.4.2
+av==16.1.0
+soundfile==0.13.1

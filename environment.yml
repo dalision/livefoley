@@ -1,0 +1,30 @@
+# Main environment:   PYTHONNOUSERSITE=1 conda env create -f environment.yml && conda activate livefoley
+# PYTHONNOUSERSITE=1 is also set on every activation (see `variables:` below; re-activate after creating),
+# so packages in ~/.local are neither picked up by pip nor imported at run time.
+# ffmpeg 4.3.2 lives in a separate env (it cannot be co-installed with Python 3.13):
+#                     conda env create -f environment-ffmpeg.yml
+# LiveFoley finds the `livefoley-ffmpeg` env automatically (or set LIVEFOLEY_FFMPEG=/path/to/ffmpeg).
+name: livefoley
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.11.0+cu128
+      - torchvision==0.26.0+cu128
+      - triton==3.6.0
+      - numpy==2.5.3
+      - einops==0.8.2
+      - safetensors==0.7.0
+      - transformers==5.2.0
+      - tokenizers==0.22.1
+      - sentencepiece==0.2.1
+      - huggingface_hub==1.5.0
+      - typer==0.27.2
+      - click==8.4.2
+      - av==16.1.0
+      - soundfile==0.13.1
+variables:
+  PYTHONNOUSERSITE: "1"
